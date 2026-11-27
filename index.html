@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AV — Digital Designer | 個人數位設計師作品集</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald (高聳緊湊主標), Cormorant Garamond (品牌襯線), Noto Sans TC (繁體中文), Inter (精緻內文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0E10',
+            graphite: '#141518',
+            card: '#18191D',
+            cardHover: '#1F2126',
+            borderSubtle: '#282A2E',
+            borderGlow: '#4A4E57',
+            ivory: '#F5F5F7',
+            coolGray: '#9EA2AA',
+            mutedMetal: '#6B7078',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Noto Sans TC', 'sans-serif'],
+            serifBrand: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          backgroundImage: {
+            'metallic-glow': 'radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.16) 0%, rgba(160, 168, 184, 0.06) 35%, rgba(20, 21, 24, 0.95) 75%)',
+            'hero-sheen': 'radial-gradient(ellipse at 72% 42%, rgba(210, 216, 228, 0.11) 0%, rgba(13, 14, 16, 0) 62%)',
+            'silver-btn': 'linear-gradient(135deg, #FFFFFF 0%, #D4D7DD 100%)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 自訂捲軸與全域質感微調 */
+    body {
+      background-color: #0D0E10;
+      color: #F5F5F7;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0E10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282A2E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A4E57;
+    }
+
+    /* 雜誌編輯級緊湊標題微調 */
+    .editorial-title {
+      font-family: 'Oswald', 'Noto Sans TC', sans-serif;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+
+    /* 四芒星呼吸微光動畫 */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+    }
+    .star-twinkle {
+      animation: twinkle 4s ease-in-out infinite;
+    }
+    .star-twinkle-delay {
+      animation: twinkle 5s ease-in-out 1.8s infinite;
+    }
+
+    /* 玻璃擬態導覽與彈窗 */
+    .glass-nav {
+      background: rgba(13, 14, 16, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-modal {
+      background: rgba(20, 21, 24, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* 微妙顆粒噪點紋理增加編輯印刷質感 */
+    .noise-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* 導覽連結底部指示線 */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: #F5F5F7;
+      transition: width 0.28s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ivory selection:text-obsidian noise-overlay">
+
+  <!-- ==================== 1. 導覽列模塊 (Header & Navigation) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- 左側：優雅襯線品牌標誌 -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+        <span class="font-serifBrand text-3xl sm:text-4xl font-semibold tracking-tight text-ivory group-hover:opacity-80 transition">AV</span>
+        <span class="hidden sm:inline-block h-4 w-[1px] bg-borderSubtle"></span>
+        <span class="hidden sm:inline-block text-[11px] tracking-[0.22em] uppercase text-mutedMetal">Studio</span>
+      </a>
+
+      <!-- 中間：桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs tracking-[0.16em] uppercase text-coolGray">
+        <a href="#work" class="nav-link hover:text-ivory transition py-1" data-section="work">精選作品 <span class="text-mutedMetal">WORK</span></a>
+        <a href="#capabilities" class="nav-link hover:text-ivory transition py-1" data-section="capabilities">核心能力 <span class="text-mutedMetal">CAPABILITIES</span></a>
+        <a href="#process" class="nav-link hover:text-ivory transition py-1" data-section="process">設計流程 <span class="text-mutedMetal">PROCESS</span></a>
+        <a href="#about" class="nav-link hover:text-ivory transition py-1" data-section="about">資歷認證 <span class="text-mutedMetal">ABOUT</span></a>
+        <a href="#contact" class="nav-link hover:text-ivory transition py-1" data-section="contact">聯絡我 <span class="text-mutedMetal">CONTACT</span></a>
+      </nav>
+
+      <!-- 右側：膠囊型預約洽談按鈕 & 手機版漢堡選單 -->
+      <div class="flex items-center gap-3">
+        <button onclick="openContactModal()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-silver-btn text-obsidian text-xs font-semibold tracking-[0.12em] uppercase shadow-[0_0_24px_rgba(245,245,247,0.18)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer">
+          <span>預約洽談 LET'S TALK</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- 手機版選單觸發器 -->
+        <button id="mobile-menu-btn" aria-label="開啟導覽選單" class="md:hidden p-2.5 rounded-xl border border-borderSubtle bg-graphite text-ivory hover:border-borderGlow transition">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M10 17h10"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開抽屜 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderSubtle bg-obsidian/95 px-6 py-6 space-y-4">
+      <a href="#work" class="mobile-nav-item block py-2 text-sm tracking-[0.14em] uppercase text-coolGray hover:text-ivory">01 · 精選作品 WORK</a>
+      <a href="#capabilities" class="mobile-nav-item block py-2 text-sm tracking-[0.14em] uppercase text-coolGray hover:text-ivory">02 · 核心能力 CAPABILITIES</a>
+      <a href="#process" class="mobile-nav-item block py-2 text-sm tracking-[0.14em] uppercase text-coolGray hover:text-ivory">03 · 設計流程 PROCESS</a>
+      <a href="#about" class="mobile-nav-item block py-2 text-sm tracking-[0.14em] uppercase text-coolGray hover:text-ivory">04 · 資歷認證 ABOUT</a>
+      <a href="#contact" class="mobile-nav-item block py-2 text-sm tracking-[0.14em] uppercase text-coolGray hover:text-ivory">05 · 聯絡我 CONTACT</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-20">
+
+    <!-- ==================== 2. 首頁主視覺與價值主張模塊 (Hero & Value Proposition) ==================== -->
+    <section class="relative overflow-hidden bg-hero-sheen pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative">
+        
+        <!-- 頂部小型追蹤字距英文標語 -->
+        <div class="flex items-center gap-3 mb-4 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-ivory/80"></span>
+          <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-coolGray font-medium">
+            DIGITAL EXPERIENCES THAT INSPIRE <span class="text-mutedMetal mx-1.5">·</span> 打造啟發人心的數位體驗
+          </p>
+        </div>
+
+        <!-- 主視覺版面：巨大標題 + 肖像視覺框 -->
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+          
+          <!-- 左側文字與行動呼籲 -->
+          <div class="lg:col-span-7 z-10 pb-2 lg:pb-8">
+            <h1 class="editorial-title font-bold uppercase text-ivory text-[4.2rem] sm:text-[6.2rem] md:text-[7.5rem] xl:text-[8.6rem] tracking-tight select-none">
+              DIGITAL<br/>
+              <span class="text-transparent bg-clip-text bg-gradient-to-b from-ivory via-ivory to-coolGray/75">DESIGNER</span>
+            </h1>
+
+            <p class="mt-5 sm:mt-7 max-w-lg text-sm sm:text-base text-coolGray leading-relaxed font-light">
+              融合商業策略、極簡美學與前沿互動技術，為新創與全球品牌打造直覺且具高度轉換力的數位產品體驗。
+              <span class="block text-xs text-mutedMetal mt-1.5">I design elegant, high-performing digital experiences that merge strategy, aesthetics, and technology.</span>
+            </p>
+
+            <!-- 雙行動呼籲按鈕 -->
+            <div class="mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
+              <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-silver-btn text-obsidian text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase shadow-[0_10px_30px_rgba(255,255,255,0.12)] hover:translate-y-[-2px] transition-all">
+                <span>瀏覽作品 VIEW MY WORK</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <button onclick="handleResumeDownload()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl border border-borderSubtle bg-graphite/70 hover:bg-cardHover hover:border-borderGlow text-ivory text-xs sm:text-sm font-medium tracking-[0.12em] uppercase transition-all cursor-pointer">
+                <span>下載履歷 DOWNLOAD RESUME</span>
+                <svg class="w-4 h-4 text-coolGray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M8 2.5v8m0 0l-3-3m3 3l3-3M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側設計師專業肖像卡片 + 圓弧星芒裝飾 + 更換照片小工具 -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <!-- 細圓弧線與四芒星微光裝飾 SVG -->
+            <svg class="hidden sm:block absolute -top-8 -right-6 w-72 h-72 text-borderGlow/60 pointer-events-none z-0" viewBox="0 0 300 300" fill="none">
+              <path d="M 150 20 A 130 130 0 0 1 265 215" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+            </svg>
+            <!-- 四芒星裝飾 1 -->
+            <svg class="star-twinkle absolute top-14 -right-2 sm:right-1 w-6 h-6 text-ivory pointer-events-none z-20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.2 16.8 11.6 24 12C16.8 12.4 12.4 16.8 12 24C11.6 16.8 7.2 12.4 0 12C7.2 11.6 11.6 7.2 12 0Z"/>
+            </svg>
+            <!-- 四芒星裝飾 2 -->
+            <svg class="star-twinkle-delay absolute bottom-28 -left-3 w-4 h-4 text-coolGray pointer-events-none z-20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.2 16.8 11.6 24 12C16.8 12.4 12.4 16.8 12 24C11.6 16.8 7.2 12.4 0 12C7.2 11.6 11.6 7.2 12 0Z"/>
+            </svg>
+
+            <!-- 肖像外框容器 -->
+            <div class="relative w-full max-w-[380px] sm:max-w-[410px] rounded-2xl overflow-hidden border border-borderSubtle bg-gradient-to-b from-card to-obsidian shadow-2xl group">
+              <div class="aspect-[4/4.6] w-full overflow-hidden relative bg-[#16181C]">
+                <img
+                  id="designer-portrait"
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x920/18191D/F5F5F7?text=AV+PORTRAIT';"
+                  alt="Digital Designer Portrait"
+                  class="w-full h-full object-cover object-top grayscale contrast-110 brightness-95 group-hover:scale-[1.03] transition-transform duration-700"
+                />
+                <!-- 底部漸層融合主背景 -->
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+              </div>
+
+              <!-- 貼心小工具：切換或上傳自訂個人照片 -->
+              <div class="absolute top-3.5 left-3.5 z-20 flex items-center gap-1.5">
+                <label for="portrait-upload" title="上傳自訂個人肖像預覽" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian/75 hover:bg-obsidian border border-borderSubtle text-[11px] text-coolGray hover:text-ivory backdrop-blur-md transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                  </svg>
+                  <span>更換照片</span>
+                </label>
+                <input id="portrait-upload" type="file" accept="image/*" class="hidden" onchange="previewCustomPortrait(event)" />
+
+                <button onclick="cyclePresetPortrait()" title="切換預設風格肖像" class="p-1.5 rounded-lg bg-obsidian/75 hover:bg-obsidian border border-borderSubtle text-coolGray hover:text-ivory backdrop-blur-md transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 右下方狀態徽章：AVAILABLE FOR FREELANCE PROJECTS -->
+              <button onclick="openContactModal()" class="absolute bottom-4 right-4 z-20 text-right p-3 rounded-xl bg-obsidian/80 hover:bg-graphite border border-borderSubtle hover:border-borderGlow backdrop-blur-md transition group/badge cursor-pointer">
+                <div class="flex items-center justify-end gap-1.5 text-[10px] tracking-[0.2em] uppercase text-coolGray">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                  </span>
+                  <span>AVAILABLE FOR</span>
+                </div>
+                <div class="font-display text-xl sm:text-2xl font-bold tracking-wide text-ivory leading-tight mt-0.5">
+                  FREELANCE
+                </div>
+                <div class="flex items-center justify-end gap-1 text-[10px] tracking-[0.2em] uppercase text-coolGray group-hover/badge:text-ivory transition">
+                  <span>PROJECTS · 開放接案</span>
+                  <span>↗</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 數據與社會證明模塊 (Key Metrics / Trust Bar) ==================== -->
+    <section id="metrics-section" class="py-4 sm:py-6">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="rounded-2xl bg-graphite border border-borderSubtle py-7 sm:py-9 px-4 sm:px-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-borderSubtle">
+            
+            <!-- Metric 1 -->
+            <div class="flex flex-col items-center text-center py-4 lg:py-1 px-3">
+              <svg class="w-5 h-5 text-coolGray mb-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linejoin="round"/>
+              </svg>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-ivory tracking-tight">
+                <span class="metric-counter" data-target="6">0</span>+
+              </div>
+              <p class="mt-2 text-[11px] tracking-[0.2em] uppercase text-coolGray font-medium">YEARS EXPERIENCE</p>
+              <p class="mt-0.5 text-xs text-mutedMetal">六年跨領域設計實戰</p>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="flex flex-col items-center text-center py-4 lg:py-1 px-3">
+              <svg class="w-5 h-5 text-coolGray mb-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+              </svg>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-ivory tracking-tight">
+                <span class="metric-counter" data-target="40">0</span>+
+              </div>
+              <p class="mt-2 text-[11px] tracking-[0.2em] uppercase text-coolGray font-medium">PROJECTS COMPLETED</p>
+              <p class="mt-0.5 text-xs text-mutedMetal">四十餘項商業產品交付</p>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="flex flex-col items-center text-center py-4 lg:py-1 px-3">
+              <svg class="w-5 h-5 text-coolGray mb-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/>
+              </svg>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-ivory tracking-tight">
+                <span class="metric-counter" data-target="18">0</span>+
+              </div>
+              <p class="mt-2 text-[11px] tracking-[0.2em] uppercase text-coolGray font-medium">HAPPY CLIENTS</p>
+              <p class="mt-0.5 text-xs text-mutedMetal">十八家長期合作企業與品牌</p>
+            </div>
+
+            <!-- Metric 4 -->
+            <div class="flex flex-col items-center text-center py-4 lg:py-1 px-3">
+              <svg class="w-5 h-5 text-coolGray mb-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+              </svg>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-ivory tracking-tight">
+                <span class="metric-counter" data-target="12">0</span>
+              </div>
+              <p class="mt-2 text-[11px] tracking-[0.2em] uppercase text-coolGray font-medium">COUNTRIES WORKED WITH</p>
+              <p class="mt-0.5 text-xs text-mutedMetal">服務橫跨十二個國家與地區</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 精選作品展示模塊 (Featured Work & Interactive Filter/Modal) ==================== -->
+    <section id="work" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <!-- 標題列與篩選器 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-ivory">FEATURED WORK</h2>
+              <span class="text-mutedMetal">·</span>
+              <span class="text-xs sm:text-sm text-coolGray">精選專案作品</span>
+            </div>
+          </div>
+
+          <button id="toggle-all-projects-btn" onclick="toggleExtraProjects()" class="self-start md:self-auto inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-coolGray hover:text-ivory transition cursor-pointer">
+            <span id="toggle-projects-label">EXPLORE ALL PROJECTS · 展開全部作品</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- 互動分類標籤列 -->
+        <div class="flex flex-wrap items-center gap-2 mb-8">
+          <button onclick="filterProjects('all')" data-filter="all" class="filter-chip active px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase border border-ivory bg-ivory text-obsidian font-medium transition cursor-pointer">
+            全部 ALL
+          </button>
+          <button onclick="filterProjects('uiux')" data-filter="uiux" class="filter-chip px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase border border-borderSubtle bg-graphite text-coolGray hover:text-ivory hover:border-borderGlow transition cursor-pointer">
+            UI/UX 介面
+          </button>
+          <button onclick="filterProjects('web')" data-filter="web" class="filter-chip px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase border border-borderSubtle bg-graphite text-coolGray hover:text-ivory hover:border-borderGlow transition cursor-pointer">
+            網站設計 WEB DESIGN
+          </button>
+          <button onclick="filterProjects('mobile')" data-filter="mobile" class="filter-chip px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase border border-borderSubtle bg-graphite text-coolGray hover:text-ivory hover:border-borderGlow transition cursor-pointer">
+            行動應用 MOBILE APP
+          </button>
+          <button onclick="filterProjects('branding')" data-filter="branding" class="filter-chip px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase border border-borderSubtle bg-graphite text-coolGray hover:text-ivory hover:border-borderGlow transition cursor-pointer">
+            品牌識別 BRANDING
+          </button>
+        </div>
+
+        <!-- 三欄高質感深色作品卡片網格 (由 JS 動態渲染以確保篩選與詳情彈窗同步) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 卡片內容由下方 JavaScript 生成 -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. 核心能力、工具棧與資歷認證模塊 (Bento Grid) ==================== -->
+    <section id="capabilities" class="py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- 左側 (約 60% -> 7/12 欄): CORE CAPABILITIES 2x3 網格 -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-2.5 mb-7">
+              <h2 class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-ivory">CORE CAPABILITIES</h2>
+              <span class="text-mutedMetal">·</span>
+              <span class="text-xs sm:text-sm text-coolGray">核心專業能力</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">
+              
+              <!-- Capability 1: UI/UX Design -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">UI/UX DESIGN</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    打造以使用者為核心的直覺介面，提升產品留存率與互動愉悅感。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Crafting intuitive, user-centered interfaces that drive engagement.</p>
+                </div>
+              </div>
+
+              <!-- Capability 2: Web Design -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">WEB DESIGN</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    設計兼具響應式適配與敘事張力的現代網站，精準傳達品牌價值。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Designing responsive, modern websites that communicate brand purpose.</p>
+                </div>
+              </div>
+
+              <!-- Capability 3: Branding -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">BRANDING</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    建構具備高度辨識度的視覺識別系統，為品牌建立深遠市場印象。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Building visual identities that connect, inspire, and leave a lasting impression.</p>
+                </div>
+              </div>
+
+              <!-- Capability 4: Interaction Design -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">INTERACTION DESIGN</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    設計細膩流暢的微互動與動態轉場，讓每一次操作都充滿質感回饋。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Creating smooth, meaningful interactions that enhance user experience.</p>
+                </div>
+              </div>
+
+              <!-- Capability 5: Design Systems -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">DESIGN SYSTEMS</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    建立可擴展的元件庫與 Design Tokens 規範，大幅提升跨團隊開發效率。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Building scalable design systems that ensure consistency and efficiency.</p>
+                </div>
+              </div>
+
+              <!-- Capability 6: Prototyping -->
+              <div class="group flex items-start gap-4 p-3 -m-3 rounded-2xl hover:bg-graphite/60 transition">
+                <div class="w-11 h-11 rounded-xl border border-borderSubtle bg-graphite flex items-center justify-center shrink-0 text-ivory group-hover:border-borderGlow transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-ivory">PROTOTYPING</h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-coolGray leading-relaxed">
+                    將產品構想轉化為高擬真互動原型，快速進行用戶測試與商業驗證。
+                  </p>
+                  <p class="mt-1 text-[11px] text-mutedMetal">Turning ideas into interactive prototypes to validate and accelerate solutions.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 右側 (約 40% -> 5/12 欄): TOOLS & TECHNOLOGIES + CERTIFICATIONS & EDUCATION -->
+          <div id="about" class="lg:col-span-5 space-y-6">
+            
+            <!-- 右上卡片：TOOLS & TECHNOLOGIES -->
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-ivory">TOOLS & TECHNOLOGIES</h3>
+                <span class="text-mutedMetal">·</span>
+                <span class="text-xs text-coolGray">工具與技術棧</span>
+              </div>
+
+              <div class="rounded-2xl bg-graphite border border-borderSubtle p-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <!-- Tool Badges -->
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">Fg</span>
+                    <span class="text-xs text-coolGray font-medium">Figma</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">Ps</span>
+                    <span class="text-xs text-coolGray font-medium leading-tight">Adobe Photoshop</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">Ai</span>
+                    <span class="text-xs text-coolGray font-medium leading-tight">Adobe Illustrator</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">W</span>
+                    <span class="text-xs text-coolGray font-medium">Webflow</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">Fr</span>
+                    <span class="text-xs text-coolGray font-medium">Framer</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">3D</span>
+                    <span class="text-xs text-coolGray font-medium">Spline</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">Ae</span>
+                    <span class="text-xs text-coolGray font-medium leading-tight">After Effects</span>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-card border border-borderSubtle/80 hover:border-borderGlow transition">
+                    <span class="w-7 h-7 rounded-lg bg-obsidian border border-borderSubtle flex items-center justify-center text-xs font-bold text-ivory">N</span>
+                    <span class="text-xs text-coolGray font-medium">Notion</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右下卡片：CERTIFICATIONS & EDUCATION -->
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-ivory">CERTIFICATIONS & EDUCATION</h3>
+                <span class="text-mutedMetal">·</span>
+                <span class="text-xs text-coolGray">認證與學歷</span>
+              </div>
+
+              <div class="rounded-2xl bg-graphite border border-borderSubtle p-5 space-y-4">
+                <!-- Item 1 -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-card border border-borderSubtle flex items-center justify-center shrink-0 text-ivory mt-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-xs sm:text-[13px] font-semibold text-ivory">Google UX Design Professional Certificate</h4>
+                    <p class="text-[11px] text-mutedMetal mt-0.5">Coursera · 2022 ｜ 專業用戶體驗設計認證</p>
+                  </div>
+                </div>
+
+                <div class="h-[1px] bg-borderSubtle/70"></div>
+
+                <!-- Item 2 -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-xl bg-card border border-borderSubtle flex items-center justify-center shrink-0 text-ivory mt-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-xs sm:text-[13px] font-semibold text-ivory">Bachelor of Design (B.Des.)</h4>
+                    <p class="text-[11px] text-mutedMetal mt-0.5">University of California, Los Angeles · 2018 ｜ 設計學士學位</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 五階段設計流程模塊 (My Design Process) ==================== -->
+    <section id="process" class="py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-ivory">MY DESIGN PROCESS</h2>
+            <span class="text-mutedMetal">·</span>
+            <span class="text-xs sm:text-sm text-coolGray">五階段設計方法論</span>
+          </div>
+          <span class="hidden sm:inline text-[11px] tracking-[0.16em] uppercase text-mutedMetal">點擊或懸停檢視階段交付物</span>
+        </div>
+
+        <!-- 橫向五欄卡片陣列 -->
+        <div class="rounded-2xl bg-graphite border border-borderSubtle p-4 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            
+            <!-- Step 01 -->
+            <div onclick="selectProcessStep(0)" class="process-card active group relative rounded-xl bg-card/80 hover:bg-cardHover border border-borderGlow p-5 flex flex-col justify-between transition-all cursor-pointer">
+              <div>
+                <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase">
+                  <span class="font-display text-sm font-bold text-ivory">01 <span class="font-sans font-semibold ml-1">DISCOVER</span></span>
+                  <span class="text-[10px] text-mutedMetal">探索調研</span>
+                </div>
+                <p class="mt-3 text-xs text-coolGray leading-relaxed">
+                  深入理解商業目標、目標受眾痛點與競品格局，確立問題核心。
+                </p>
+              </div>
+              <div class="mt-6 pt-3 flex items-center justify-between">
+                <svg class="w-6 h-6 text-ivory/85 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+                <span class="hidden lg:inline text-mutedMetal/50 text-xs">·····→</span>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div onclick="selectProcessStep(1)" class="process-card group relative rounded-xl bg-card/50 hover:bg-cardHover border border-borderSubtle hover:border-borderGlow p-5 flex flex-col justify-between transition-all cursor-pointer">
+              <div>
+                <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase">
+                  <span class="font-display text-sm font-bold text-coolGray group-hover:text-ivory transition">02 <span class="font-sans font-semibold ml-1">DEFINE</span></span>
+                  <span class="text-[10px] text-mutedMetal">定義策略</span>
+                </div>
+                <p class="mt-3 text-xs text-coolGray leading-relaxed">
+                  收斂研究洞察，規劃資訊架構（IA）、用戶旅程與核心功能藍圖。
+                </p>
+              </div>
+              <div class="mt-6 pt-3 flex items-center justify-between">
+                <svg class="w-6 h-6 text-coolGray group-hover:text-ivory group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+                <span class="hidden lg:inline text-mutedMetal/50 text-xs">·····→</span>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div onclick="selectProcessStep(2)" class="process-card group relative rounded-xl bg-card/50 hover:bg-cardHover border border-borderSubtle hover:border-borderGlow p-5 flex flex-col justify-between transition-all cursor-pointer">
+              <div>
+                <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase">
+                  <span class="font-display text-sm font-bold text-coolGray group-hover:text-ivory transition">03 <span class="font-sans font-semibold ml-1">DESIGN</span></span>
+                  <span class="text-[10px] text-mutedMetal">視覺介面</span>
+                </div>
+                <p class="mt-3 text-xs text-coolGray leading-relaxed">
+                  建立品牌視覺語言、高保真介面與微互動原型，兼顧美學與可用性。
+                </p>
+              </div>
+              <div class="mt-6 pt-3 flex items-center justify-between">
+                <svg class="w-6 h-6 text-coolGray group-hover:text-ivory group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+                </svg>
+                <span class="hidden lg:inline text-mutedMetal/50 text-xs">·····→</span>
+              </div>
+            </div>
+
+            <!-- Step 04 -->
+            <div onclick="selectProcessStep(3)" class="process-card group relative rounded-xl bg-card/50 hover:bg-cardHover border border-borderSubtle hover:border-borderGlow p-5 flex flex-col justify-between transition-all cursor-pointer">
+              <div>
+                <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase">
+                  <span class="font-display text-sm font-bold text-coolGray group-hover:text-ivory transition">04 <span class="font-sans font-semibold ml-1">DEVELOP</span></span>
+                  <span class="text-[10px] text-mutedMetal">開發協作</span>
+                </div>
+                <p class="mt-3 text-xs text-coolGray leading-relaxed">
+                  輸出完整 Design Tokens 與標註規格，與工程團隊緊密協作或以無代碼建置。
+                </p>
+              </div>
+              <div class="mt-6 pt-3 flex items-center justify-between">
+                <svg class="w-6 h-6 text-coolGray group-hover:text-ivory group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+                </svg>
+                <span class="hidden lg:inline text-mutedMetal/50 text-xs">·····→</span>
+              </div>
+            </div>
+
+            <!-- Step 05 -->
+            <div onclick="selectProcessStep(4)" class="process-card group relative rounded-xl bg-card/50 hover:bg-cardHover border border-borderSubtle hover:border-borderGlow p-5 flex flex-col justify-between transition-all cursor-pointer">
+              <div>
+                <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase">
+                  <span class="font-display text-sm font-bold text-coolGray group-hover:text-ivory transition">05 <span class="font-sans font-semibold ml-1">DELIVER</span></span>
+                  <span class="text-[10px] text-mutedMetal">測試上線</span>
+                </div>
+                <p class="mt-3 text-xs text-coolGray leading-relaxed">
+                  執行設計走查（Design QA）、無障礙與響應式調優，確保高品質正式上線。
+                </p>
+              </div>
+              <div class="mt-6 pt-3 flex items-center justify-between">
+                <svg class="w-6 h-6 text-coolGray group-hover:text-ivory group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                </svg>
+                <span class="text-[10px] tracking-widest uppercase text-mutedMetal">LAUNCH</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 動態階段交付物提示條 -->
+          <div id="process-deliverable-bar" class="mt-4 pt-3.5 border-t border-borderSubtle/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-ivory">
+              <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] tracking-wider uppercase text-coolGray">核心交付物</span>
+              <span id="process-deliverable-text" class="text-coolGray">利害關係人訪談報告、競品分析矩陣、用戶畫像（Persona）與商業目標清單</span>
+            </div>
+            <span id="process-duration-text" class="text-[11px] text-mutedMetal">預估週期：第 1 週</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 7. 聯繫轉換橫幅與頁尾模塊 (CTA Banner, Contact & Footer) ==================== -->
+    <section id="contact" class="pt-8 pb-12 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <!-- 底部高質感金屬光暈橫幅卡片 -->
+        <div class="relative overflow-hidden rounded-3xl border border-borderSubtle bg-metallic-glow p-7 sm:p-10 lg:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.6)]">
+          <!-- 四芒星金屬光點裝飾 -->
+          <svg class="star-twinkle absolute top-1/2 left-[29%] -translate-y-1/2 w-6 h-6 text-ivory pointer-events-none hidden lg:block" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C12.4 7.2 16.8 11.6 24 12C16.8 12.4 12.4 16.8 12 24C11.6 16.8 7.2 12.4 0 12C7.2 11.6 11.6 7.2 12 0Z"/>
+          </svg>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            
+            <!-- 左側：巨大行動呼籲標題 -->
+            <div class="lg:col-span-5">
+              <h2 class="editorial-title text-4xl sm:text-5xl xl:text-[3.5rem] font-bold uppercase text-ivory tracking-tight">
+                LET'S CREATE<br/>
+                SOMETHING<br/>
+                EXTRAORDINARY
+              </h2>
+              <p class="mt-2.5 text-xs sm:text-sm text-coolGray tracking-wide">
+                攜手打造非凡數位體驗 · 讓好想法成為市場標竿
+              </p>
+            </div>
+
+            <!-- 中間：合作說明與主 CTA 按鈕 -->
+            <div class="lg:col-span-4 lg:px-4">
+              <p class="text-sm text-coolGray leading-relaxed">
+                目前開放自由接案與品牌專案合作。無論是全新產品從 0 到 1 規劃，或現有介面體驗升級，歡迎隨時與我聯繫。
+              </p>
+              <p class="text-xs text-mutedMetal mt-1">
+                I'm currently available for freelance projects and collaborations.
+              </p>
+
+              <button onclick="openContactModal()" class="mt-6 inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-silver-btn text-obsidian text-xs font-semibold tracking-[0.14em] uppercase shadow-[0_10px_30px_rgba(255,255,255,0.14)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer">
+                <span>開始合作 LET'S WORK TOGETHER</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 右側：聯絡資訊清單（支援一鍵複製 Email） -->
+            <div class="lg:col-span-3 lg:border-l lg:border-borderSubtle/80 lg:pl-7 space-y-3.5 text-xs sm:text-[13px]">
+              <!-- Email with one-click copy -->
+              <button onclick="copyEmailAddress()" title="點擊複製電子信箱" class="w-full flex items-center justify-between lg:justify-start gap-3 text-coolGray hover:text-ivory transition group text-left cursor-pointer">
+                <span class="flex items-center gap-3">
+                  <svg class="w-4 h-4 text-mutedMetal group-hover:text-ivory shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                  </svg>
+                  <span id="contact-email-text">hello@avstudio.design</span>
+                </span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-obsidian/80 border border-borderSubtle text-mutedMetal group-hover:text-ivory">複製</span>
+              </button>
+
+              <!-- Phone -->
+              <div class="flex items-center gap-3 text-coolGray">
+                <svg class="w-4 h-4 text-mutedMetal shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                </svg>
+                <span>+853 6888 2026 / +1 (555) 123-4567</span>
+              </div>
+
+              <!-- Location -->
+              <div class="flex items-center gap-3 text-coolGray">
+                <svg class="w-4 h-4 text-mutedMetal shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+                <span>Macau · San Francisco · Remote</span>
+              </div>
+
+              <!-- Website -->
+              <div class="flex items-center gap-3 text-coolGray">
+                <svg class="w-4 h-4 text-mutedMetal shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3"/>
+                </svg>
+                <span>avstudio.design</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 極簡頁尾列 (Footer) -->
+        <footer class="mt-8 pt-6 border-t border-borderSubtle/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedMetal">
+          <p>© 2026 AV Digital Design Studio. All Rights Reserved.</p>
+
+          <div class="flex items-center gap-4">
+            <span class="text-[11px] tracking-[0.2em] uppercase text-coolGray">LET'S CONNECT</span>
+            <div class="flex items-center gap-2.5">
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-lg border border-borderSubtle bg-graphite hover:bg-cardHover hover:border-borderGlow hover:text-ivory flex items-center justify-center transition">
+                <span class="font-semibold text-[11px]">in</span>
+              </a>
+              <!-- Behance -->
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="w-8 h-8 rounded-lg border border-borderSubtle bg-graphite hover:bg-cardHover hover:border-borderGlow hover:text-ivory flex items-center justify-center transition">
+                <span class="font-semibold text-[11px]">Bē</span>
+              </a>
+              <!-- Instagram -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-lg border border-borderSubtle bg-graphite hover:bg-cardHover hover:border-borderGlow hover:text-ivory flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect width="18" height="18" x="3" y="3" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <!-- Dribbble -->
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="w-8 h-8 rounded-lg border border-borderSubtle bg-graphite hover:bg-cardHover hover:border-borderGlow hover:text-ivory flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 彈窗 A：專案案例詳情彈窗 (Case Study Modal) ==================== -->
+  <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="glass-modal border border-borderGlow/70 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <!-- 關閉按鈕 -->
+      <button onclick="closeCaseStudyModal()" aria-label="關閉案例視窗" class="sticky top-0 float-right z-20 w-9 h-9 rounded-full bg-obsidian border border-borderSubtle hover:border-ivory text-coolGray hover:text-ivory flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+
+      <div id="modal-case-content">
+        <!-- 由 JS 動態填入專案細節 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 B：互動專案諮詢表單彈窗 (Project Inquiry Modal) ==================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="glass-modal border border-borderGlow/70 rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <span class="text-[11px] tracking-[0.22em] uppercase text-coolGray">PROJECT INQUIRY · 專案合作諮詢</span>
+          <h3 class="editorial-title text-3xl sm:text-4xl font-bold uppercase text-ivory mt-1">LET'S START A PROJECT</h3>
+        </div>
+        <button onclick="closeContactModal()" aria-label="關閉諮詢視窗" class="w-9 h-9 rounded-full bg-obsidian border border-borderSubtle hover:border-ivory text-coolGray hover:text-ivory flex items-center justify-center transition cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <form id="inquiry-form" onsubmit="submitInquiryForm(event)" class="space-y-4">
+        <!-- 專案類型多選晶片 -->
+        <div>
+          <label class="block text-xs uppercase tracking-[0.14em] text-coolGray mb-2">需要的設計服務（可複選）</label>
+          <div class="flex flex-wrap gap-2" id="service-chips">
+            <button type="button" onclick="toggleServiceChip(this)" class="service-chip active px-3.5 py-2 rounded-xl text-xs border border-ivory bg-ivory text-obsidian font-medium transition cursor-pointer">UI/UX 介面設計</button>
+            <button type="button" onclick="toggleServiceChip(this)" class="service-chip px-3.5 py-2 rounded-xl text-xs border border-borderSubtle bg-obsidian text-coolGray hover:text-ivory transition cursor-pointer">品牌官網設計</button>
+            <button type="button" onclick="toggleServiceChip(this)" class="service-chip px-3.5 py-2 rounded-xl text-xs border border-borderSubtle bg-obsidian text-coolGray hover:text-ivory transition cursor-pointer">行動 App 設計</button>
+            <button type="button" onclick="toggleServiceChip(this)" class="service-chip px-3.5 py-2 rounded-xl text-xs border border-borderSubtle bg-obsidian text-coolGray hover:text-ivory transition cursor-pointer">設計系統 Design System</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="client-name" class="block text-xs uppercase tracking-[0.14em] text-coolGray mb-1.5">您的稱呼 *</label>
+            <input id="client-name" type="text" required placeholder="例如：陳先生 / Alex Chen" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle focus:border-ivory focus:outline-none text-sm text-ivory placeholder:text-mutedMetal" />
+          </div>
+          <div>
+            <label for="client-email" class="block text-xs uppercase tracking-[0.14em] text-coolGray mb-1.5">聯絡信箱 *</label>
+            <input id="client-email" type="email" required placeholder="alex@company.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle focus:border-ivory focus:outline-none text-sm text-ivory placeholder:text-mutedMetal" />
+          </div>
+        </div>
+
+        <div>
+          <label for="project-budget" class="block text-xs uppercase tracking-[0.14em] text-coolGray mb-1.5">預計專案預算區間</label>
+          <select id="project-budget" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle focus:border-ivory focus:outline-none text-sm text-ivory">
+            <option value="USD 3,000 - 5,000">USD $3,000 – $5,000（MVP / 品牌形象單頁）</option>
+            <option value="USD 5,000 - 10,000" selected>USD $5,000 – $10,000（完整產品 UI/UX 或多頁官網）</option>
+            <option value="USD 10,000+">USD $10,000+（企業級設計系統與全端整合）</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="project-brief" class="block text-xs uppercase tracking-[0.14em] text-coolGray mb-1.5">專案背景與目標簡述 *</label>
+          <textarea id="project-brief" rows="3" required placeholder="請簡述您的產品方向、預計上線時程或希望解決的設計問題..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle focus:border-ivory focus:outline-none text-sm text-ivory placeholder:text-mutedMetal"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-silver-btn text-obsidian text-xs font-semibold tracking-[0.16em] uppercase hover:opacity-95 transition cursor-pointer">
+          送出專案諮詢需求 SEND INQUIRY ↗
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 全域 Toast 訊息提示框 (取代 alert) ==================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // ==================== 1. 精選作品資料庫 ====================
+    const projectsData = [
+      {
+        id: 'finance-dashboard',
+        title: 'Finance Dashboard',
+        zhTitle: 'Finova 智慧資產管理儀表板',
+        categories: ['uiux', 'web'],
+        tagLine: 'UI/UX DESIGN · WEB APPLICATION',
+        year: '2025',
+        client: 'Finova Technologies',
+        summary: '為新一代數位資產與企業現金流平台打造的深色高對比數據儀表板，將複雜的多幣別資產配置轉化為一目瞭然的決策視覺。',
+        challenge: '原有企業財務系統資訊密度過高、層級混亂，財務主管平均需花費 15 分鐘才能彙整跨帳戶現金流報表。',
+        solution: '重構模組化卡片資訊架構，導入漸進式數據揭露（Progressive Disclosure）與可自訂 KPI 儀表板元件庫。',
+        metrics: [
+          { label: '報表判讀效率提升', value: '+64%' },
+          { label: '用戶日均活躍時長', value: '+41%' },
+          { label: '設計系統元件複用率', value: '92%' }
+        ],
+        visualType: 'dashboard'
+      },
+      {
+        id: 'elevate-brand',
+        title: 'Elevate Your Brand',
+        zhTitle: 'Nexora 品牌重塑與沉浸式官網',
+        categories: ['web', 'branding'],
+        tagLine: 'WEBSITE DESIGN · BRANDING',
+        year: '2025',
+        client: 'Nexora Creative Lab',
+        summary: '為專注於空間美學與數位藝術的品牌打造極簡雕塑感官網，結合流動金屬光影與雜誌編輯級排版語言。',
+        challenge: '品牌在轉型高端企業顧問後，原有網站視覺過於平淡，無法在首屏 5 秒內建立權威感與美學辨識度。',
+        solution: '以高對比黑白灰階搭配流體金屬視覺焦點，設計流暢的滾動敘事節奏與高轉換率案例展示架構。',
+        metrics: [
+          { label: '企業諮詢轉換率', value: '+118%' },
+          { label: '平均頁面停留時間', value: '3m 42s' },
+          { label: 'Awwwards 榮譽提名', value: 'HM' }
+        ],
+        visualType: 'sculpture'
+      },
+      {
+        id: 'wellness-companion',
+        title: 'Wellness Companion',
+        zhTitle: 'Aura 身心節律與睡眠健康應用',
+        categories: ['mobile', 'uiux'],
+        tagLine: 'MOBILE APP DESIGN · HEALTH & LIFESTYLE',
+        year: '2024',
+        client: 'Aura Health Inc.',
+        summary: '結合穿戴裝置生理數據與個人化正念引導的行動健康 App，在低干擾深色介面中提供溫潤且具陪伴感的日常追蹤體驗。',
+        challenge: '多數健康類應用數據圖表過於冰冷且通知頻繁，導致用戶在下載兩週後的留存率低於 22%。',
+        solution: '設計直覺的環形每日進度儀表與情緒微互動回饋，將複雜心率變異度轉化為易懂的「今日能量指數」。',
+        metrics: [
+          { label: '30 日用戶留存率', value: '58%' },
+          { label: 'App Store 平均評分', value: '4.9 ★' },
+          { label: '付費訂閱轉換提升', value: '+37%' }
+        ],
+        visualType: 'mobile'
+      },
+      {
+        id: 'atelier-arch',
+        title: 'Atelier Monolith',
+        zhTitle: '極簡建築事務所數位檔案館',
+        categories: ['web', 'branding'],
+        tagLine: 'EDITORIAL WEB · VISUAL IDENTITY',
+        year: '2024',
+        client: 'Monolith Architects',
+        summary: '為國際建築設計事務所打造的數位作品集與品牌視覺識別，強調留白比例、網格紀律與沉浸式全幅作品瀏覽體驗。',
+        challenge: '大量高解析建築攝影作品在行動裝置載入緩慢，且傳統畫廊排版缺乏空間尺度敘事感。',
+        solution: '建立雙軸向非對稱編輯網格與無縫燈箱預覽模式，讓每件建築作品皆如藝術畫冊般呈現。',
+        metrics: [
+          { label: '國際媒體報導引用', value: '24+' },
+          { label: '行動端跳出率降低', value: '-48%' },
+          { label: '頁面載入效能評分', value: '99/100' }
+        ],
+        visualType: 'architecture',
+        isExtra: true
+      },
+      {
+        id: 'synth-workspace',
+        title: 'Synth AI Studio',
+        zhTitle: '生成式創意工作流協作平台',
+        categories: ['uiux', 'web'],
+        tagLine: 'PRODUCT DESIGN · DESIGN SYSTEM',
+        year: '2025',
+        client: 'Synth Labs',
+        summary: '專為視覺設計師與行銷團隊打造的多模態 AI 創意畫布，支援節點式靈感發散與即時品牌風格鎖定。',
+        challenge: '傳統指令列式生成工具學習曲線陡峭，團隊成員難以在同一個專案中維持一致的視覺輸出風格。',
+        solution: '設計直覺的無限畫布與預設風格模組卡，將複雜參數封裝為一鍵可調的視覺滑桿。',
+        metrics: [
+          { label: '首次產出成功時間', value: '< 45s' },
+          { label: '企業團隊協作活躍度', value: '+85%' },
+          { label: 'Design Tokens 覆蓋', value: '100%' }
+        ],
+        visualType: 'ai',
+        isExtra: true
+      }
+    ];
+
+    let currentFilter = 'all';
+    let showExtraProjects = false;
+
+    // 產生與參考圖風格完全一致的高質感卡片縮圖視覺 (純 SVG + CSS 精緻介面模擬，無外部依賴失效風險)
+    function renderProjectThumbnail(type) {
+      if (type === 'dashboard') {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-[#1E2025] via-[#131417] to-[#0D0E10] p-4 flex items-center justify-center relative overflow-hidden">
+            <div class="w-full h-full rounded-xl border border-white/10 bg-[#121316] p-3.5 shadow-2xl flex flex-col justify-between transform group-hover:scale-[1.03] transition-transform duration-500">
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-ivory/80"></span>
+                  <span class="text-[10px] font-semibold tracking-wider text-ivory">Finova</span>
+                </div>
+                <span class="text-[9px] px-2 py-0.5 rounded bg-white/5 text-coolGray">Q4 Analytics</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2.5 my-auto pt-2">
+                <div class="col-span-7 rounded-lg bg-white/[0.03] border border-white/5 p-2.5">
+                  <div class="text-[9px] text-mutedMetal">Total Balance</div>
+                  <div class="text-sm sm:text-base font-bold text-ivory mt-0.5">$24,860.50</div>
+                  <svg class="w-full h-10 mt-2 text-ivory/75" viewBox="0 0 120 36" fill="none">
+                    <path d="M2 30 C 20 28, 30 14, 48 18 C 66 22, 80 6, 98 10 C 108 12, 114 4, 118 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M2 30 C 20 28, 30 14, 48 18 C 66 22, 80 6, 98 10 C 108 12, 114 4, 118 3 L 118 35 L 2 35 Z" fill="url(#dashGrad)" opacity="0.25"/>
+                    <defs>
+                      <linearGradient id="dashGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F5F5F7"/>
+                        <stop offset="100%" stop-color="#0D0E10" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="col-span-5 rounded-lg bg-white/[0.03] border border-white/5 p-2.5 flex flex-col justify-between">
+                  <div class="text-[9px] text-mutedMetal">Allocation</div>
+                  <div class="flex items-end gap-1.5 h-12 pt-2">
+                    <div class="w-1/4 bg-white/20 rounded-t h-1/2"></div>
+                    <div class="w-1/4 bg-white/40 rounded-t h-3/4"></div>
+                    <div class="w-1/4 bg-ivory rounded-t h-full"></div>
+                    <div class="w-1/4 bg-white/30 rounded-t h-2/3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'sculpture') {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-[#1B1C20] via-[#111215] to-[#0A0B0D] relative overflow-hidden flex items-center justify-center">
+            <div class="absolute top-3 left-4 right-4 flex items-center justify-between text-[8px] tracking-[0.2em] text-coolGray/70 uppercase z-10">
+              <span class="font-semibold text-ivory">NEXORA</span>
+              <span>HOME · ABOUT · WORK</span>
+            </div>
+            <!-- 流體銀灰金屬雕塑感 SVG -->
+            <svg class="w-48 h-48 transform group-hover:scale-105 group-hover:rotate-3 transition-transform duration-700" viewBox="0 0 200 200" fill="none">
+              <defs>
+                <radialGradient id="chromeMetal" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="30%" stop-color="#A5AAB5"/>
+                  <stop offset="68%" stop-color="#2A2D34"/>
+                  <stop offset="100%" stop-color="#0D0E10"/>
+                </radialGradient>
+              </defs>
+              <path d="M115 22 C162 24, 184 72, 166 118 C148 164, 92 184, 52 156 C18 132, 34 86, 72 78 C108 70, 92 20, 115 22 Z" fill="url(#chromeMetal)"/>
+              <path d="M88 54 C122 46, 148 76, 134 112 C120 144, 78 152, 62 126 C48 102, 62 60, 88 54 Z" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (type === 'mobile') {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-[#1C1E22] via-[#121316] to-[#0C0D0F] relative overflow-hidden flex items-center justify-end pr-5 pt-4">
+            <!-- 傾斜手機介面模擬 -->
+            <div class="w-40 h-52 rounded-[22px] border-2 border-white/20 bg-[#101114] p-3 shadow-2xl transform rotate-[-8deg] translate-y-2 group-hover:rotate-[-4deg] group-hover:translate-y-0 transition-all duration-500">
+              <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-2.5"></div>
+              <div class="text-[9px] text-coolGray">Hello, Alex</div>
+              <div class="text-[10px] font-semibold text-ivory">Your Daily Progress</div>
+              <div class="my-3 flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full border-4 border-white/10 border-t-ivory border-r-ivory flex items-center justify-center">
+                  <span class="text-xs font-bold text-ivory">72%</span>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-5 rounded-md bg-white/5 px-2 flex items-center justify-between text-[8px] text-coolGray">
+                  <span>Mindfulness</span>
+                  <span class="text-ivory">15m</span>
+                </div>
+                <div class="h-5 rounded-md bg-white/5 px-2 flex items-center justify-between text-[8px] text-coolGray">
+                  <span>Sleep Score</span>
+                  <span class="text-ivory">88</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'architecture') {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-[#202227] to-[#0F1012] p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="grid grid-cols-3 gap-2 h-full opacity-85 group-hover:scale-[1.03] transition-transform duration-500">
+              <div class="col-span-2 rounded-lg bg-gradient-to-b from-white/15 to-white/[0.02] border border-white/10 p-3 flex flex-col justify-end">
+                <span class="text-[8px] tracking-widest uppercase text-ivory/80">KYOTO PAVILION</span>
+              </div>
+              <div class="space-y-2">
+                <div class="h-1/2 rounded-lg bg-white/10 border border-white/10"></div>
+                <div class="h-1/2 rounded-lg bg-white/[0.04] border border-white/10"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-[#1E2026] to-[#0D0E10] p-5 flex items-center justify-center relative overflow-hidden">
+          <div class="flex items-center gap-3 group-hover:scale-105 transition-transform duration-500">
+            <div class="w-16 h-20 rounded-xl border border-white/15 bg-white/5 p-2 flex flex-col justify-between">
+              <span class="w-2 h-2 rounded-full bg-ivory"></span>
+              <span class="text-[8px] text-coolGray">Prompt</span>
+            </div>
+            <div class="w-6 h-[1px] bg-white/30"></div>
+            <div class="w-20 h-24 rounded-xl border border-ivory/40 bg-gradient-to-br from-white/15 to-transparent p-2.5 flex flex-col justify-between shadow-lg">
+              <span class="text-[8px] uppercase tracking-wider text-ivory">Render</span>
+              <span class="text-[9px] font-semibold text-ivory">4K Output</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 渲染精選作品卡片
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = projectsData.filter(item => {
+        if (!showExtraProjects && item.isExtra && currentFilter === 'all') return false;
+        if (currentFilter === 'all') return true;
+        return item.categories.includes(currentFilter);
+      });
+
+      grid.innerHTML = filtered.map(project => `
+        <article onclick="openCaseStudyModal('${project.id}')" class="group relative rounded-2xl bg-graphite border border-borderSubtle hover:border-borderGlow overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_16px_40px_rgba(0,0,0,0.4)] cursor-pointer">
+          
+          <!-- 上半部視覺縮圖區 -->
+          <div class="relative h-52 sm:h-56 w-full overflow-hidden border-b border-borderSubtle/60">
+            ${renderProjectThumbnail(project.visualType)}
+            <!-- 底部暗部漸層過渡，還原參考圖標題融合效果 -->
+            <div class="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/35 to-transparent"></div>
+          </div>
+
+          <!-- 下半部資訊與右下角圓形箭頭按鈕 -->
+          <div class="relative p-5 sm:p-6 pt-3 flex items-end justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-ivory tracking-tight group-hover:text-white transition">
+                ${project.title}
+              </h3>
+              <p class="text-xs text-coolGray mt-0.5">${project.zhTitle}</p>
+              <p class="mt-2.5 text-[10px] tracking-[0.18em] uppercase text-mutedMetal font-medium">
+                ${project.tagLine}
+              </p>
+            </div>
+
+            <!-- 右下角圓形微光箭頭按鈕 -->
+            <span aria-label="檢視 ${project.title} 案例詳情" class="w-10 h-10 rounded-full border border-borderGlow/80 bg-obsidian/70 group-hover:bg-ivory group-hover:text-obsidian group-hover:border-ivory text-ivory flex items-center justify-center shrink-0 transition-all duration-300">
+              <svg class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 分類篩選切換
+    function filterProjects(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const isMatch = btn.dataset.filter === category;
+        if (isMatch) {
+          btn.classList.add('active', 'border-ivory', 'bg-ivory', 'text-obsidian', 'font-medium');
+          btn.classList.remove('border-borderSubtle', 'bg-graphite', 'text-coolGray');
+        } else {
+          btn.classList.remove('active', 'border-ivory', 'bg-ivory', 'text-obsidian', 'font-medium');
+          btn.classList.add('border-borderSubtle', 'bg-graphite', 'text-coolGray');
+        }
+      });
+      renderProjects();
+    }
+
+    // 展開或收合更多作品
+    function toggleExtraProjects() {
+      showExtraProjects = !showExtraProjects;
+      const label = document.getElementById('toggle-projects-label');
+      label.textContent = showExtraProjects
+        ? 'SHOW FEATURED ONLY · 僅顯示精選三項'
+        : 'EXPLORE ALL PROJECTS · 展開全部作品';
+      if (currentFilter !== 'all') {
+        filterProjects('all');
+      } else {
+        renderProjects();
+      }
+    }
+
+    // ==================== 2. 專案案例詳情彈窗控制 ====================
+    function openCaseStudyModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      const content = document.getElementById('modal-case-content');
+      content.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <span class="text-[11px] tracking-[0.22em] uppercase text-coolGray">${project.tagLine} · ${project.year}</span>
+            <h3 class="editorial-title text-3xl sm:text-5xl font-bold uppercase text-ivory mt-1.5">${project.title}</h3>
+            <p class="text-sm sm:text-base text-coolGray mt-1">${project.zhTitle} — 客戶：${project.client}</p>
+          </div>
+
+          <div class="h-56 sm:h-64 rounded-2xl overflow-hidden border border-borderSubtle">
+            ${renderProjectThumbnail(project.visualType)}
+          </div>
+
+          <p class="text-sm text-ivory/90 leading-relaxed">${project.summary}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-obsidian/80 border border-borderSubtle">
+              <h4 class="text-xs font-semibold tracking-[0.16em] uppercase text-ivory mb-1.5">01 · 設計挑戰 CHALLENGE</h4>
+              <p class="text-xs text-coolGray leading-relaxed">${project.challenge}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/80 border border-borderSubtle">
+              <h4 class="text-xs font-semibold tracking-[0.16em] uppercase text-ivory mb-1.5">02 · 解決方案 SOLUTION</h4>
+              <p class="text-xs text-coolGray leading-relaxed">${project.solution}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-graphite border border-borderSubtle p-4 sm:p-5">
+            <h4 class="text-[11px] tracking-[0.2em] uppercase text-mutedMetal mb-3">KEY IMPACT · 專案商業與體驗成效</h4>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              ${project.metrics.map(m => `
+                <div class="p-2.5 rounded-xl bg-obsidian/60 border border-borderSubtle/60">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-ivory">${m.value}</div>
+                  <div class="text-[11px] text-coolGray mt-1">${m.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span class="text-xs text-mutedMetal">想為您的產品打造類似體驗？</span>
+            <button onclick="closeCaseStudyModal(); openContactModal();" class="px-5 py-2.5 rounded-xl bg-silver-btn text-obsidian text-xs font-semibold tracking-[0.14em] uppercase hover:opacity-95 transition cursor-pointer">
+              預約專案討論 LET'S TALK ↗
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('case-study-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById('case-study-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== 3. 五階段設計流程互動 ====================
+    const processDetails = [
+      {
+        deliverable: '利害關係人訪談報告、競品分析矩陣、用戶畫像（Persona）與商業目標清單',
+        duration: '預估週期：第 1 週'
+      },
+      {
+        deliverable: '網站地圖（Sitemap）、核心用戶操作流程圖（User Flow）與低保真線框圖（Wireframes）',
+        duration: '預估週期：第 2 週'
+      },
+      {
+        deliverable: '視覺風格提案（Moodboard）、高保真 UI 介面設計稿與可點擊互動原型',
+        duration: '預估週期：第 3 – 4 週'
+      },
+      {
+        deliverable: 'Figma 元件庫、Design Tokens 變數規範、響應式斷點標註與動態效果說明',
+        duration: '預估週期：第 5 週'
+      },
+      {
+        deliverable: '線上環境視覺走查報告、無障礙與效能優化確認、正式上線交付包',
+        duration: '預估週期：第 6 週'
+      }
+    ];
+
+    function selectProcessStep(index) {
+      const cards = document.querySelectorAll('.process-card');
+      cards.forEach((card, i) => {
+        const titleSpan = card.querySelector('.font-display');
+        const iconSvg = card.querySelector('svg');
+        if (i === index) {
+          card.classList.add('active', 'bg-card/80', 'border-borderGlow');
+          card.classList.remove('bg-card/50', 'border-borderSubtle');
+          if (titleSpan) {
+            titleSpan.classList.add('text-ivory');
+            titleSpan.classList.remove('text-coolGray');
+          }
+          if (iconSvg) {
+            iconSvg.classList.add('text-ivory');
+            iconSvg.classList.remove('text-coolGray');
+          }
+        } else {
+          card.classList.remove('active', 'bg-card/80', 'border-borderGlow');
+          card.classList.add('bg-card/50', 'border-borderSubtle');
+          if (titleSpan) {
+            titleSpan.classList.remove('text-ivory');
+            titleSpan.classList.add('text-coolGray');
+          }
+          if (iconSvg) {
+            iconSvg.classList.remove('text-ivory');
+            iconSvg.classList.add('text-coolGray');
+          }
+        }
+      });
+
+      document.getElementById('process-deliverable-text').textContent = processDetails[index].deliverable;
+      document.getElementById('process-duration-text').textContent = processDetails[index].duration;
+    }
+
+    // ==================== 4. 設計師肖像切換與自訂預覽 ====================
+    const presetPortraits = [
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85'
+    ];
+    let portraitIndex = 0;
+
+    function cyclePresetPortrait() {
+      portraitIndex = (portraitIndex + 1) % presetPortraits.length;
+      const img = document.getElementById('designer-portrait');
+      img.src = presetPortraits[portraitIndex];
+      showToast('已切換預設編輯風格肖像');
+    }
+
+    function previewCustomPortrait(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('designer-portrait').src = e.target.result;
+        showToast('已套用您的自訂個人肖像預覽');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==================== 5. 聯絡彈窗、一鍵複製與履歷下載 ====================
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleServiceChip(btn) {
+      btn.classList.toggle('active');
+      if (btn.classList.contains('active')) {
+        btn.classList.add('border-ivory', 'bg-ivory', 'text-obsidian', 'font-medium');
+        btn.classList.remove('border-borderSubtle', 'bg-obsidian', 'text-coolGray');
+      } else {
+        btn.classList.remove('border-ivory', 'bg-ivory', 'text-obsidian', 'font-medium');
+        btn.classList.add('border-borderSubtle', 'bg-obsidian', 'text-coolGray');
+      }
+    }
+
+    function submitInquiryForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      closeContactModal();
+      event.target.reset();
+      showToast(`感謝您，${name}！專案諮詢需求已送出，將於 24 小時內回覆。`);
+    }
+
+    // 使用 document.execCommand('copy') 確保 iFrame 環境相容性
+    function copyEmailAddress() {
+      const email = document.getElementById('contact-email-text').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製信箱：${email}`);
+      } catch (err) {
+        showToast(`聯絡信箱：${email}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function handleResumeDownload() {
+      showToast('正在準備 AV_Digital_Designer_Resume_2026.pdf 履歷檔案...');
+    }
+
+    // 自訂非侵入式 Toast 通知
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-graphite border border-borderGlow text-ivory text-xs shadow-2xl transform translate-y-2 opacity-0 transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-ivory shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // ==================== 6. 數字遞增動畫 & 導覽列滾動交互 ====================
+    function initMetricsCounter() {
+      const counters = document.querySelectorAll('.metric-counter');
+      let animated = false;
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !animated) {
+          animated = true;
+          counters.forEach(counter => {
+            const target = parseInt(counter.dataset.target, 10);
+            const duration = 1400;
+            const startTime = performance.now();
+
+            function update(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              // easeOutQuart
+              const eased = 1 - Math.pow(1 - progress, 4);
+              counter.textContent = Math.round(eased * target);
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              } else {
+                counter.textContent = target;
+              }
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      }, { threshold: 0.35 });
+
+      const section = document.getElementById('metrics-section');
+      if (section) observer.observe(section);
+    }
+
+    // 手機版選單與滾動監聽
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      initMetricsCounter();
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // 點擊彈窗背景關閉
+      document.getElementById('case-study-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'case-study-modal') closeCaseStudyModal();
+      });
+      document.getElementById('contact-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'contact-modal') closeContactModal();
+      });
+
+      // 導覽列邊框與當前區塊高亮
+      const navbar = document.getElementById('navbar');
+      const sections = ['work', 'capabilities', 'process', 'about', 'contact'];
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 24) {
+          navbar.classList.add('border-borderSubtle');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('border-borderSubtle');
+          navbar.classList.add('border-transparent');
+        }
+
+        let currentId = '';
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && window.scrollY >= el.offsetTop - 160) {
+            currentId = id;
+          }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.toggle('active', link.dataset.section === currentId);
+          link.classList.toggle('text-ivory', link.dataset.section === currentId);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
